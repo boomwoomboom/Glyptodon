@@ -470,12 +470,8 @@
       </div>
 
       <div class="box tilt-right" style="max-width: 380px;">
-        <h2>hiii Vic!!</h2>
-        <p>
-          i made this whole website for u because ur literally the best and
-          i know how much u love glyptodons. poke everything, drag the
-          stickers around, and scroll all the way down 🩵
-        </p>
+        <h2>Glyptodon website!</h2>
+        <p>Poke, drag stickers, scroll all the way down!</p>
         <div class="keychain">
           <div class="ring"></div>
           <div class="chain"></div>
@@ -558,11 +554,21 @@
 
   <script>
     // ---------- swirly day counter ----------
-    const start = new Date(2021, 7, 26); // August 26, 2021 (months start at 0)
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const days = Math.round((today - start) / (1000 * 60 * 60 * 24));
-    document.getElementById("swirly-days").textContent = days.toLocaleString();
+    // works out today's number fresh, so it goes up by 1 every day
+    function updateSwirly() {
+      const start = new Date(2021, 7, 26); // August 26, 2021 (months start at 0)
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((today - start) / (1000 * 60 * 60 * 24));
+      document.getElementById("swirly-days").textContent = days.toLocaleString();
+    }
+    updateSwirly();
+    setInterval(updateSwirly, 60 * 1000); // re-check every minute
+    // phones keep old tabs open, so re-check whenever she comes back to the page
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateSwirly();
+    });
+    window.addEventListener("pageshow", updateSwirly);
 
     // ---------- talking glyptodon ----------
     const lines = [
